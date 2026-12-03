@@ -123,9 +123,10 @@
                                       AND !$([System.String]::Copy('%(ReferenceCopyLocalPaths.Filename)').StartsWith('Microsoft.CodeAnalysis'))" />
     </ItemGroup>
   </Target>
-  <Target Name="GetAnalyzerDependencyTargetPaths" Condition="'$(IncludeAnalyzerDependencies)' == 'true'" DependsOnTargets="ResolveAnalyzerDependencies">
+  <Target Name="GetAnalyzerDependencyTargetPaths" DependsOnTargets="ResolveAnalyzerDependencies">
     <ItemGroup>
-      <TargetPathWithTargetPlatformMoniker Include="@(_AnalyzerDependency)" IncludeRuntimeDependency="false" />
+      <!-- Export analyzer dependencies without treating them as assembly references for other consumers. -->
+      <TargetPathWithTargetPlatformMoniker Include="@(_AnalyzerDependency)" IncludeRuntimeDependency="false" ResolveableAssembly="false" />
     </ItemGroup>
   </Target>
   <Target Name="PackAnalyzerDependencies" DependsOnTargets="ResolveAnalyzerDependencies">
