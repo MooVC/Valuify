@@ -4,7 +4,7 @@
     <DebugType>embedded</DebugType>
     <Description>A .NET Roslyn source generator for record-like class semantics, ideal for incremental generator cache key models and C# versions prior to 9.0.</Description>
     <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetAnalyzerDependencyTargetPaths</GetTargetPathDependsOn>
-    <GraphifyBootstrapVersion>1.2.0</GraphifyBootstrapVersion>
+    <GraphifyBootstrapVersion>1.3.2</GraphifyBootstrapVersion>
     <!-- Keep the model navigator's generated Graphify contracts in the analyzer load context. -->
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <IncludeSymbols>false</IncludeSymbols>
