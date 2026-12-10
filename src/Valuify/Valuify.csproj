@@ -19,6 +19,9 @@
     <!-- Graphify runs as a build-time analyzer. Keep its dependency versions out of the packaged generator. -->
     <PackageDownload Include="Graphify" Version="[$(GraphifyBootstrapVersion)]" />
     <Analyzer Include="$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/Graphify.dll" />
+    <!-- Register bundled dependencies with Roslyn, but leave compiler-provided assemblies to the host. -->
+    <Analyzer Include="$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/*.dll"
+              Exclude="$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/Graphify.dll;$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/Microsoft.CodeAnalysis*.dll;$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/System.Collections.Immutable.dll" />
     <PackageReference Include="MooVC.Syntax.CSharp" PrivateAssets="all" />
     <PackageReference Include="System.Collections.Immutable" PrivateAssets="all" />
   </ItemGroup>
