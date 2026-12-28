@@ -168,7 +168,54 @@ public sealed class WhenExecuted
         result.ShouldBeTrue();
     }
 
-    private static async Task<TResult> CompileAndRun<TResult>(string declaration)
+    [Test]
+    public async Task GivenNestedTypesWithAttributeSuffixThenEqualityPreservesGenericTypeReferences()
+    {
+        // Arrange
+        const string declaration = """
+            using System;
+            using Valuify;
+
+            namespace Testing
+            {
+                public partial class Container<T>
+                {
+                    public sealed class ItemAttribute
+                    {
+                    }
+
+                    [Valuify]
+                    public sealed partial class ValueAttribute
+                    {
+                        public Tuple<ItemAttribute> Item { get; set; }
+                    }
+                }
+
+                public static class EqualityProbe
+                {
+                    public static bool Run()
+                    {
+                        var item = new Container<int>.ItemAttribute();
+                        IEquatable<Container<int>.ValueAttribute> first = new Container<int>.ValueAttribute { Item = Tuple.Create(item) };
+                        return first.Equals(new Container<int>.ValueAttribute { Item = Tuple.Create(item) })
+                            && !first.Equals(new Container<int>.ValueAttribute { Item = Tuple.Create(new Container<int>.ItemAttribute()) });
+                    }
+                }
+            }
+            """;
+
+        // Act
+        bool result = await CompileAndRun<bool>(
+            declaration,
+            "global::System.IEquatable<global::Testing.Container<T>.ValueAttribute>",
+            "public bool Equals(global::Testing.Container<T>.ValueAttribute other)",
+            "global::System.Collections.Generic.EqualityComparer<global::System.Tuple<global::Testing.Container<T>.ItemAttribute>>");
+
+        // Assert
+        result.ShouldBeTrue();
+    }
+
+    private static async Task<TResult> CompileAndRun<TResult>(string declaration, params string[] expectedReferences)
     {
         var options = new CSharpParseOptions(LanguageVersion.CSharp7_3);
         ImmutableArray<MetadataReference> references = await ReferenceAssemblies.Net.Net100.ResolveAsync(LanguageNames.CSharp, CancellationToken.None);
@@ -180,7 +227,13 @@ public sealed class WhenExecuted
         IEnumerable<ISourceGenerator> generators = _generators.Select(type => ((IIncrementalGenerator)Activator.CreateInstance(type)!).AsSourceGenerator());
         GeneratorDriver driver = CSharpGeneratorDriver.Create(generators, parseOptions: options);
 
-        _ = driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation generated, out _);
+        driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation generated, out _);
+
+        foreach (string reference in expectedReferences)
+        {
+            driver.GetRunResult().GeneratedTrees.ShouldContain(tree => tree.ToString().Contains(reference, StringComparison.Ordinal));
+        }
+
         using var stream = new MemoryStream();
         EmitResult emitted = generated.Emit(stream);
 

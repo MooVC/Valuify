@@ -32,20 +32,20 @@ namespace Valuify.Visitors
 
         private static IEnumerable<Source> Generate(Subject subject)
         {
+            Symbol type = ToSymbol(subject.Type);
+
             if (!subject.IsEquatable)
             {
-                Symbol contract = MakeGeneric(typeof(IEquatable<>), subject.Type);
-
-                yield return subject.ToSource("IEquatable", contract);
+                yield return subject.ToSource("IEquatable", type.As(typeof(IEquatable<>)));
             }
 
             if (!subject.HasEquatable)
             {
-                yield return GenerateImplementation(subject);
+                yield return GenerateImplementation(subject, type);
             }
         }
 
-        private static Source GenerateImplementation(Subject subject)
+        private static Source GenerateImplementation(Subject subject, Symbol type)
         {
             IEnumerable<string> comparisons = subject.Properties
                 .Where(property => !property.IsIgnored)
@@ -53,51 +53,28 @@ namespace Valuify.Visitors
 
             string conditions = string.Join(Conditional, comparisons.DefaultIfEmpty("true"));
             var body = Snippet.From(Configuration.Options, string.Format(Body, conditions));
-            Symbol parameterType = (Qualification)(Moniker)subject.Type;
-            const string Hint = "IEquatable.Equals";
-
-            if (!PreservesSpelling(parameterType, subject.Type))
-            {
-                string declaration = $"public bool {nameof(Equals)}({subject.Type} other)";
-
-                return subject.ToSource(Hint, body.Block(Configuration.Options, declaration));
-            }
 
             Method method = Method.Undefined
                 .Named(nameof(Equals))
-                .Accepts(parameter => parameter.Named("Other").OfType(parameterType))
+                .Accepts(parameter => parameter.Named("Other").OfType(type))
                 .Returns(Result.Void.OfType(typeof(bool)))
                 .WithBody(body);
 
-            return subject.ToSource(Hint, method);
+            return subject.ToSource("IEquatable.Equals", method);
         }
 
         private static string GetComparer(Property property)
         {
             Symbol comparer = property.UsesSequenceEquality
                 ? (Symbol)(Name: "SequenceEqualityComparer", Qualifier: "Valuify.Internal")
-                : MakeGeneric(typeof(EqualityComparer<>), property.Type);
+                : ToSymbol(property.Type).As(typeof(EqualityComparer<>));
 
             return comparer.ToSnippet(Configuration.Options);
         }
 
-        private static Symbol MakeGeneric(System.Type definition, string argument)
+        private static Symbol ToSymbol(string type)
         {
-            Symbol type = (Qualification)(Moniker)argument;
-
-            // MooVC can shorten a type name ending in Attribute. Keep Roslyn's spelling in that case.
-            if (PreservesSpelling(type, argument))
-            {
-                return type.As(definition);
-            }
-
-            Symbol generic = definition;
-            return (Qualification)(Moniker)$"{generic.ToSnippet(Configuration.Options)}<{argument}>";
-        }
-
-        private static bool PreservesSpelling(Symbol type, string spelling)
-        {
-            return string.Equals(type.ToSnippet(Configuration.Options), spelling, StringComparison.Ordinal);
+            return (Qualification)(Moniker)type;
         }
     }
 }
