@@ -29,7 +29,7 @@ namespace Valuify
         {
             _ = serviceType.MustNotBeNull(message: GetServiceServiceTypeRequired);
 
-            return serviceType == typeof(IEnumerable<ISubjectVisitor<Subject.Graph, Source>>) ? _visitors : null;
+            return serviceType == typeof(IEnumerable<ISubjectVisitor<Subject.Graph, Source>>) ? _visitors : default;
         }
     }
 }

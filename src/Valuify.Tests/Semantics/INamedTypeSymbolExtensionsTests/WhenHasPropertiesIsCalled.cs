@@ -12,7 +12,7 @@ public sealed class WhenHasPropertiesIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenHasPropertiesIsCalled));
-        Action action = () => INamedTypeSymbolExtensions.HasProperties(null!, compilation, _ => true);
+        Action action = () => INamedTypeSymbolExtensions.HasProperties(default!, compilation, _ => true);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", HasPropertiesClassRequired);
@@ -23,7 +23,7 @@ public sealed class WhenHasPropertiesIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.HasProperties(null!, _ => true);
+        Action action = () => symbol.HasProperties(default!, _ => true);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", HasPropertiesCompilationRequired);
@@ -35,7 +35,7 @@ public sealed class WhenHasPropertiesIsCalled
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         var compilation = CSharpCompilation.Create(nameof(WhenHasPropertiesIsCalled));
-        Action action = () => symbol.HasProperties(compilation, null!);
+        Action action = () => symbol.HasProperties(compilation, default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "predicate", HasPropertiesPredicateRequired);

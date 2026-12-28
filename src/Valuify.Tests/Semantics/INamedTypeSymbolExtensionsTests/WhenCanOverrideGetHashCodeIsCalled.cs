@@ -8,7 +8,7 @@ public sealed class WhenCanOverrideGetHashCodeIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.CanOverrideGetHashCode(null!);
+        Action action = () => INamedTypeSymbolExtensions.CanOverrideGetHashCode(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", CanOverrideGetHashCodeClassRequired);

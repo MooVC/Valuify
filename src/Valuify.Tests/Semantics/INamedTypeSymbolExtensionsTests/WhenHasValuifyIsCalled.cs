@@ -12,7 +12,7 @@ public sealed class WhenHasValuifyIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenHasValuifyIsCalled));
-        Action action = () => INamedTypeSymbolExtensions.HasValuify(null!, compilation);
+        Action action = () => INamedTypeSymbolExtensions.HasValuify(default!, compilation);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", HasValuifyClassRequired);
@@ -23,7 +23,7 @@ public sealed class WhenHasValuifyIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.HasValuify(null!);
+        Action action = () => symbol.HasValuify(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", HasValuifyCompilationRequired);
@@ -33,7 +33,7 @@ public sealed class WhenHasValuifyIsCalled
     public void GivenANullSymbolThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.HasValuify(null!);
+        Action action = () => INamedTypeSymbolExtensions.HasValuify(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "symbol", HasValuifySymbolRequired);

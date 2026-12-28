@@ -10,7 +10,7 @@ public sealed class WhenHasAttributeIsCalled
     {
         // Arrange
         ISymbol symbol = Substitute.For<ISymbol>();
-        Action action = () => symbol.HasAttribute(null!);
+        Action action = () => symbol.HasAttribute(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "predicate", HasAttributePredicateRequired);
@@ -20,7 +20,7 @@ public sealed class WhenHasAttributeIsCalled
     public void GivenANullSymbolThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => ISymbolExtensions.HasAttribute(null!, _ => true);
+        Action action = () => ISymbolExtensions.HasAttribute(default!, _ => true);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "symbol", HasAttributeSymbolRequired);

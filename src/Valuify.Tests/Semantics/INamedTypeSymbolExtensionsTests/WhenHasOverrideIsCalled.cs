@@ -11,14 +11,14 @@ public sealed class WhenHasOverrideIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.HasOverride(null!, nameof(ToString), SpecialType.System_String);
+        Action action = () => INamedTypeSymbolExtensions.HasOverride(default!, nameof(ToString), SpecialType.System_String);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", HasOverrideClassRequired);
     }
 
     [Test]
-    [Arguments(null, typeof(ArgumentNullException))]
+    [Arguments(default, typeof(ArgumentNullException))]
     [Arguments("", typeof(EmptyStringException))]
     [Arguments("  ", typeof(WhiteSpaceStringException))]
     public void GivenAnInvalidNameThenAnExceptionIsThrown(string? name, Type expected)

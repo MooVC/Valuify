@@ -224,14 +224,21 @@ public sealed class WhenExecuted
             [CSharpSyntaxTree.ParseText(declaration, options)],
             references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        IEnumerable<ISourceGenerator> generators = _generators.Select(type => ((IIncrementalGenerator)Activator.CreateInstance(type)!).AsSourceGenerator());
+        IEnumerable<ISourceGenerator> generators = _generators.Select(type => ((IIncrementalGenerator)Activator
+            .CreateInstance(type)!)
+            .AsSourceGenerator());
         GeneratorDriver driver = CSharpGeneratorDriver.Create(generators, parseOptions: options);
 
         driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation generated, out _);
 
         foreach (string reference in expectedReferences)
         {
-            driver.GetRunResult().GeneratedTrees.ShouldContain(tree => tree.ToString().Contains(reference, StringComparison.Ordinal));
+            driver
+                .GetRunResult()
+                .GeneratedTrees
+                .ShouldContain(tree => tree
+                    .ToString()
+                    .Contains(reference, StringComparison.Ordinal));
         }
 
         using var stream = new MemoryStream();
@@ -239,7 +246,10 @@ public sealed class WhenExecuted
 
         emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
         var assembly = Assembly.Load(stream.ToArray());
-        MethodInfo method = assembly.GetType("Testing.EqualityProbe")!.GetMethod("Run")!;
-        return method.CreateDelegate<Func<TResult>>()();
+        MethodInfo method = assembly
+            .GetType("Testing.EqualityProbe")!
+            .GetMethod("Run")!;
+        return method
+            .CreateDelegate<Func<TResult>>()();
     }
 }

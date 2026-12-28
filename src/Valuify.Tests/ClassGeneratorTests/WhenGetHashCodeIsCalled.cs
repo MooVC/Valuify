@@ -102,7 +102,10 @@ public sealed class WhenGetHashCodeIsCalled
         emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
 
         var assembly = Assembly.Load(stream.ToArray());
-        Func<string, int, int, object> create = assembly.GetType("Probe")!.GetMethod("Create")!.CreateDelegate<Func<string, int, int, object>>();
+        Func<string, int, int, object> create = assembly
+            .GetType("Probe")!
+            .GetMethod("Create")!
+            .CreateDelegate<Func<string, int, int, object>>();
 
         // Act
         object first = create(owner, FirstValue, FirstEnumeration);
@@ -110,9 +113,17 @@ public sealed class WhenGetHashCodeIsCalled
         object differentValue = create(owner, SecondValue, FirstEnumeration);
 
         // Assert
-        first.Equals(sameValue).ShouldBeTrue();
-        first.GetHashCode().ShouldBe(sameValue.GetHashCode());
-        first.Equals(differentValue).ShouldBeFalse();
-        first.GetHashCode().ShouldNotBe(differentValue.GetHashCode());
+        first
+            .Equals(sameValue)
+            .ShouldBeTrue();
+        first
+            .GetHashCode()
+            .ShouldBe(sameValue.GetHashCode());
+        first
+            .Equals(differentValue)
+            .ShouldBeFalse();
+        first
+            .GetHashCode()
+            .ShouldNotBe(differentValue.GetHashCode());
     }
 }

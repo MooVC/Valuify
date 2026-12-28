@@ -11,7 +11,7 @@ public sealed class WhenGetHashCodeIsCalled
     {
         // Arrange
         IPropertySymbol property = Substitute.For<IPropertySymbol>();
-        _ = property.Name.Returns((string)null!);
+        _ = property.Name.Returns(default(string)!);
         Action action = () => PropertyNameEqualityComparer.Instance.GetHashCode(property);
 
         // Act and Assert
@@ -22,7 +22,7 @@ public sealed class WhenGetHashCodeIsCalled
     public void GivenANullPropertyThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => PropertyNameEqualityComparer.Instance.GetHashCode(null!);
+        Action action = () => PropertyNameEqualityComparer.Instance.GetHashCode(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "obj", GetHashCodeObjRequired);

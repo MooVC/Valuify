@@ -14,14 +14,36 @@ internal static class SnippetCases
 #endif
 
     private static readonly string _declarationsNamespace = typeof(Attributes).Namespace!;
-    private static readonly Type[] _declarations = typeof(SnippetCases).Assembly.GetTypes()
+    private static readonly Type[] _declarations = typeof(SnippetCases).Assembly
+        .GetTypes()
         .Where(type => type.Namespace == _declarationsNamespace)
         .ToArray();
 
     public static IEnumerable<TestDataRow<(ReferenceAssemblies Assembly, Expectations Expectations, LanguageVersion Language)>> Create(
-        Type[]? inclusions = null,
-        Type[]? exclusions = null,
+        Type[]? inclusions = default,
+        Type[]? exclusions = default,
         Extensions extensions = DefaultExtensions)
+    {
+        foreach ((FieldInfo field, Snippets snippets) in GetSnippets(inclusions, exclusions))
+        {
+            string declaration = field.DeclaringType!.FullName![(_declarationsNamespace.Length + 1)..].Replace('+', '.');
+            int variant = 0;
+
+            foreach (Expectations expectation in snippets.Render(extensions))
+            {
+                variant++;
+
+                foreach ((ReferenceAssemblies assembly, LanguageVersion language) in Frameworks.Cases(expectation.Minimum))
+                {
+                    yield return new(
+                        (assembly, expectation, language),
+                        DisplayName: $"{declaration}.{field.Name} [{variant}] ({assembly.TargetFramework}, {language})");
+                }
+            }
+        }
+    }
+
+    private static IEnumerable<(FieldInfo Field, Snippets Snippets)> GetSnippets(Type[]? inclusions, Type[]? exclusions)
     {
         IEnumerable<Type> declarations = inclusions is null ? _declarations : inclusions.Intersect(_declarations);
         if (exclusions is not null)
@@ -35,22 +57,9 @@ internal static class SnippetCases
 
         foreach (FieldInfo field in fields)
         {
-            if (field.GetValue(null) is Snippets snippets)
+            if (field.GetValue(default) is Snippets snippets)
             {
-                string declaration = field.DeclaringType!.FullName![(_declarationsNamespace.Length + 1)..].Replace('+', '.');
-                int variant = 0;
-
-                foreach (Expectations expectation in snippets.Render(extensions))
-                {
-                    variant++;
-
-                    foreach ((ReferenceAssemblies assembly, LanguageVersion language) in Frameworks.Cases(expectation.Minimum))
-                    {
-                        yield return new(
-                            (assembly, expectation, language),
-                            DisplayName: $"{declaration}.{field.Name} [{variant}] ({assembly.TargetFramework}, {language})");
-                    }
-                }
+                yield return (field, snippets);
             }
         }
     }

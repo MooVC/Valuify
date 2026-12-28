@@ -8,7 +8,7 @@ public sealed class WhenCanOverrideToStringIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.CanOverrideToString(null!);
+        Action action = () => INamedTypeSymbolExtensions.CanOverrideToString(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", CanOverrideToStringClassRequired);

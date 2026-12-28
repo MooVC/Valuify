@@ -12,7 +12,7 @@ public sealed class WhenIsImmutableArrayIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.IsImmutableArray(null!);
+        Action action = () => symbol.IsImmutableArray(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", IsImmutableArrayCompilationRequired);
@@ -23,7 +23,7 @@ public sealed class WhenIsImmutableArrayIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenIsImmutableArrayIsCalled));
-        Action action = () => INamedTypeSymbolExtensions.IsImmutableArray(null!, compilation);
+        Action action = () => INamedTypeSymbolExtensions.IsImmutableArray(default!, compilation);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "type", IsImmutableArrayTypeRequired);

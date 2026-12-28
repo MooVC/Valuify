@@ -10,14 +10,14 @@ public sealed class WhenIsAttributeIsCalled
     public void GivenANullSymbolThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => ISymbolExtensions.IsAttribute(null!, nameof(Valuify));
+        Action action = () => ISymbolExtensions.IsAttribute(default!, nameof(Valuify));
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "symbol", IsAttributeSymbolRequired);
     }
 
     [Test]
-    [Arguments(null, typeof(ArgumentNullException))]
+    [Arguments(default, typeof(ArgumentNullException))]
     [Arguments("", typeof(EmptyStringException))]
     [Arguments("  ", typeof(WhiteSpaceStringException))]
     public void GivenAnInvalidNameThenAnExceptionIsThrown(string? name, Type expected)

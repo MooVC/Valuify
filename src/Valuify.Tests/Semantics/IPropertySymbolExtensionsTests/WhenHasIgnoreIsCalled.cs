@@ -8,7 +8,7 @@ public sealed class WhenHasIgnoreIsCalled
     public void GivenANullPropertyThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => IPropertySymbolExtensions.HasIgnore(null!);
+        Action action = () => IPropertySymbolExtensions.HasIgnore(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "property", HasIgnorePropertyRequired);

@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     {
         // Arrange
         var visitor = new GenerateToStringOverrideWhenSubjectVisited();
-        Action action = () => visitor.Observe(null!);
+        Action action = () => visitor.Observe(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "instance", ObserveInstanceRequired);
@@ -22,7 +22,7 @@ public sealed class WhenObserveIsCalled
     {
         // Arrange
         var visitor = new GenerateToStringOverrideWhenSubjectVisited();
-        var instance = new Subject.Graph(null!);
+        var instance = new Subject.Graph(default!);
         Action action = () => visitor.Observe(instance);
 
         // Act and Assert

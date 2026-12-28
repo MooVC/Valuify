@@ -12,7 +12,7 @@ public sealed class WhenGetPropertiesIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenGetPropertiesIsCalled));
-        Action action = () => INamedTypeSymbolExtensions.GetProperties(null!, compilation);
+        Action action = () => INamedTypeSymbolExtensions.GetProperties(default!, compilation);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", GetPropertiesClassRequired);
@@ -23,7 +23,7 @@ public sealed class WhenGetPropertiesIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.GetProperties(null!);
+        Action action = () => symbol.GetProperties(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", GetPropertiesCompilationRequired);

@@ -34,7 +34,7 @@ public sealed class WhenGetParentIsCalled
     public void GivenANullSyntaxNodeThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(null!, default);
+        Action action = () => SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(default!, default);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "syntax", GetParentSyntaxRequired);
@@ -44,7 +44,7 @@ public sealed class WhenGetParentIsCalled
     public void GivenANullSyntaxNodeWhenReturningTheParentThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(null!, default, out _);
+        Action action = () => SyntaxNodeExtensions.GetParent<TypeDeclarationSyntax>(default!, default, out _);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "syntax", GetParentSyntaxRequired);

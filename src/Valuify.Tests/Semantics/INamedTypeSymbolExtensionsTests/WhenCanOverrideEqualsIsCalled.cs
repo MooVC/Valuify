@@ -8,7 +8,7 @@ public sealed class WhenCanOverrideEqualsIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.CanOverrideEquals(null!);
+        Action action = () => INamedTypeSymbolExtensions.CanOverrideEquals(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", CanOverrideEqualsClassRequired);

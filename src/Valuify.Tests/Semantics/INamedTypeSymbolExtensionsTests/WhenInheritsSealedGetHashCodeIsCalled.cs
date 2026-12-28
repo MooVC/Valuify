@@ -8,7 +8,7 @@ public sealed class WhenInheritsSealedGetHashCodeIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.InheritsSealedGetHashCode(null!);
+        Action action = () => INamedTypeSymbolExtensions.InheritsSealedGetHashCode(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", InheritsSealedGetHashCodeClassRequired);

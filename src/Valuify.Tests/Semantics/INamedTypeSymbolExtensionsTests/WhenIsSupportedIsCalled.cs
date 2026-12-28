@@ -12,7 +12,7 @@ public sealed class WhenIsSupportedIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.IsSupported(null!);
+        Action action = () => symbol.IsSupported(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "nesting", IsSupportedNestingRequired);
@@ -22,7 +22,7 @@ public sealed class WhenIsSupportedIsCalled
     public void GivenANullSymbolThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.IsSupported(null!, new Stack<Nesting>());
+        Action action = () => INamedTypeSymbolExtensions.IsSupported(default!, new Stack<Nesting>());
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "symbol", IsSupportedSymbolRequired);

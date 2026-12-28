@@ -56,7 +56,9 @@ namespace Valuify.Visitors
 
             Method method = Method.Undefined
                 .Named(nameof(Equals))
-                .Accepts(parameter => parameter.Named("Other").OfType(type))
+                .Accepts(parameter => parameter
+                    .Named("Other")
+                    .OfType(type))
                 .Returns(Result.Void.OfType(typeof(bool)))
                 .WithBody(body);
 
@@ -67,7 +69,8 @@ namespace Valuify.Visitors
         {
             Symbol comparer = property.UsesSequenceEquality
                 ? (Symbol)(Name: "SequenceEqualityComparer", Qualifier: "Valuify.Internal")
-                : ToSymbol(property.Type).As(typeof(EqualityComparer<>));
+                : ToSymbol(property.Type)
+                    .As(typeof(EqualityComparer<>));
 
             return comparer.ToSnippet(Configuration.Options);
         }

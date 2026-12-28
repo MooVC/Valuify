@@ -8,7 +8,7 @@ public sealed class WhenIsValuifyIsCalled
     public void GivenANullSymbolThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => ISymbolExtensions.IsValuify(null!);
+        Action action = () => ISymbolExtensions.IsValuify(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "symbol", IsValuifySymbolRequired);

@@ -31,7 +31,11 @@ namespace Valuify.Syntax
             _ = hint.MustNotBeNullOrWhiteSpace(message: ToSourceHintRequired);
             _ = method.MustNotBeNull(message: ToSourceMethodRequired);
 
-            return new Source(Declare(subject).WithMethods(method).ToSnippet(Configuration.Options), hint);
+            var member = Declare(subject)
+                .WithMethods(method)
+                .ToSnippet(Configuration.Options);
+
+            return new Source(member, hint);
         }
 
         public static Source ToSource(this Subject subject, string hint, Symbol contract)
@@ -40,7 +44,11 @@ namespace Valuify.Syntax
             _ = hint.MustNotBeNullOrWhiteSpace(message: ToSourceHintRequired);
             _ = contract.MustNotBeNull(message: ToSourceContractRequired);
 
-            return new Source(Declare(subject).Implements(contract).ToSnippet(Configuration.Options), hint);
+            var member = Declare(subject)
+                .Implements(contract)
+                .ToSnippet(Configuration.Options);
+
+            return new Source(member, hint);
         }
 
         public static Source ToSource(this Subject subject, string hint, Snippet member)

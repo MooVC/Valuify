@@ -8,7 +8,7 @@ public sealed class WhenInheritsSealedEqualsIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.InheritsSealedEquals(null!);
+        Action action = () => INamedTypeSymbolExtensions.InheritsSealedEquals(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", InheritsSealedEqualsClassRequired);

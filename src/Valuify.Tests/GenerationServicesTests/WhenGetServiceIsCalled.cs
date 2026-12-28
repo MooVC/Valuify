@@ -9,7 +9,7 @@ public sealed class WhenGetServiceIsCalled
     {
         // Arrange
         var services = new GenerationServices();
-        Action action = () => services.GetService(null!);
+        Action action = () => services.GetService(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "serviceType", GetServiceServiceTypeRequired);

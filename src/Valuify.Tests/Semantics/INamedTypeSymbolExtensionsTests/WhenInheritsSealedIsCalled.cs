@@ -11,14 +11,14 @@ public sealed class WhenInheritsSealedIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.InheritsSealed(null!, nameof(ToString), SpecialType.System_String);
+        Action action = () => INamedTypeSymbolExtensions.InheritsSealed(default!, nameof(ToString), SpecialType.System_String);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", InheritsSealedClassRequired);
     }
 
     [Test]
-    [Arguments(null, typeof(ArgumentNullException))]
+    [Arguments(default, typeof(ArgumentNullException))]
     [Arguments("", typeof(EmptyStringException))]
     [Arguments("  ", typeof(WhiteSpaceStringException))]
     public void GivenAnInvalidNameThenAnExceptionIsThrown(string? name, Type expected)

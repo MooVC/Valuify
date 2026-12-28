@@ -8,7 +8,7 @@ public sealed class WhenHasEquatableIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.HasEquatable(null!);
+        Action action = () => INamedTypeSymbolExtensions.HasEquatable(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", HasEquatableClassRequired);

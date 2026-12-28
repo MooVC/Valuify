@@ -11,7 +11,7 @@ public sealed class WhenEqualsIsCalled
         PropertyNameEqualityComparer comparer = PropertyNameEqualityComparer.Instance;
 
         // Act
-        bool equal = comparer.Equals(null!, null!);
+        bool equal = comparer.Equals(default!, default!);
 
         // Assert
         equal.ShouldBeTrue();
@@ -25,8 +25,8 @@ public sealed class WhenEqualsIsCalled
         IPropertySymbol property = Substitute.For<IPropertySymbol>();
 
         // Act
-        bool left = comparer.Equals(null!, property);
-        bool right = comparer.Equals(property, null!);
+        bool left = comparer.Equals(default!, property);
+        bool right = comparer.Equals(property, default!);
 
         // Assert
         left.ShouldBeFalse();

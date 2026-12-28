@@ -14,7 +14,7 @@ public sealed class WhenToSubjectIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenToSubjectIsCalled));
-        Action action = () => INamedTypeSymbolExtensions.ToSubject(null!, compilation, [], nameof(Subject));
+        Action action = () => INamedTypeSymbolExtensions.ToSubject(default!, compilation, [], nameof(Subject));
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", ToSubjectClassRequired);
@@ -25,7 +25,7 @@ public sealed class WhenToSubjectIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.ToSubject(null!, [], nameof(Subject));
+        Action action = () => symbol.ToSubject(default!, [], nameof(Subject));
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", ToSubjectCompilationRequired);
@@ -37,14 +37,14 @@ public sealed class WhenToSubjectIsCalled
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         var compilation = CSharpCompilation.Create(nameof(WhenToSubjectIsCalled));
-        Action action = () => symbol.ToSubject(compilation, null!, nameof(Subject));
+        Action action = () => symbol.ToSubject(compilation, default!, nameof(Subject));
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "nesting", ToSubjectNestingRequired);
     }
 
     [Test]
-    [Arguments(null, typeof(ArgumentNullException))]
+    [Arguments(default, typeof(ArgumentNullException))]
     [Arguments("", typeof(EmptyStringException))]
     [Arguments("  ", typeof(WhiteSpaceStringException))]
     public void GivenAnInvalidTypeThenAnExceptionIsThrown(string? type, Type expected)

@@ -12,7 +12,7 @@ public sealed class WhenToSubjectIsCalled
     {
         // Arrange
         ClassDeclarationSyntax syntax = SyntaxFactory.ClassDeclaration(nameof(WhenToSubjectIsCalled));
-        Action action = () => syntax.ToSubject(null!, default);
+        Action action = () => syntax.ToSubject(default!, default);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", ToSubjectCompilationRequired);
@@ -23,7 +23,7 @@ public sealed class WhenToSubjectIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenToSubjectIsCalled));
-        Action action = () => ClassDeclarationSyntaxExtensions.ToSubject(null!, compilation, default);
+        Action action = () => ClassDeclarationSyntaxExtensions.ToSubject(default!, compilation, default);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "syntax", ToSubjectSyntaxRequired);

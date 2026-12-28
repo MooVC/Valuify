@@ -12,7 +12,7 @@ public sealed class WhenIsEquatableIsCalled
     {
         // Arrange
         var compilation = CSharpCompilation.Create(nameof(WhenIsEquatableIsCalled));
-        Action action = () => INamedTypeSymbolExtensions.IsEquatable(null!, compilation);
+        Action action = () => INamedTypeSymbolExtensions.IsEquatable(default!, compilation);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", IsEquatableClassRequired);
@@ -23,7 +23,7 @@ public sealed class WhenIsEquatableIsCalled
     {
         // Arrange
         INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
-        Action action = () => symbol.IsEquatable(null!);
+        Action action = () => symbol.IsEquatable(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "compilation", IsEquatableCompilationRequired);

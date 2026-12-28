@@ -34,7 +34,9 @@ namespace Valuify.Visitors
             Method method = Method.Undefined
                 .Named(nameof(Equals))
                 .WithExtensibility(Modifiers.Override)
-                .Accepts(parameter => parameter.Named("Other").OfType(typeof(object)))
+                .Accepts(parameter => parameter
+                    .Named("Other")
+                    .OfType(typeof(object)))
                 .Returns(Result.Void.OfType(typeof(bool)))
                 .WithBody(string.Format(Source, subject.Type));
 

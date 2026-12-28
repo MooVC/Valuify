@@ -9,7 +9,7 @@ public sealed class WhenInitializeIsCalled
     {
         // Arrange
         var analyzer = new IgnoreAttributeAnalyzer();
-        Action action = () => analyzer.Initialize(null!);
+        Action action = () => analyzer.Initialize(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "context", InitializeContextRequired);
@@ -20,7 +20,7 @@ public sealed class WhenInitializeIsCalled
     {
         // Arrange
         var analyzer = new ValuifyAttributeAnalyzer();
-        Action action = () => analyzer.Initialize(null!);
+        Action action = () => analyzer.Initialize(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "context", InitializeContextRequired);

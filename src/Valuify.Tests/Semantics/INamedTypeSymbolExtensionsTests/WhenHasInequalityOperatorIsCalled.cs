@@ -8,7 +8,7 @@ public sealed class WhenHasInequalityOperatorIsCalled
     public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => INamedTypeSymbolExtensions.HasInequalityOperator(null!);
+        Action action = () => INamedTypeSymbolExtensions.HasInequalityOperator(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "class", HasInequalityOperatorClassRequired);

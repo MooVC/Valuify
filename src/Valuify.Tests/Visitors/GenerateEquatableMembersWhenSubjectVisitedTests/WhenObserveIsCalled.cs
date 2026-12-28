@@ -11,7 +11,7 @@ public sealed class WhenObserveIsCalled
     {
         // Arrange
         var visitor = new GenerateEquatableMembersWhenSubjectVisited();
-        Action action = () => visitor.Observe(null!);
+        Action action = () => visitor.Observe(default!);
 
         // Act and Assert
         GuardAssert.Throws<ArgumentNullException>(action, "instance", ObserveInstanceRequired);
@@ -22,7 +22,7 @@ public sealed class WhenObserveIsCalled
     {
         // Arrange
         var visitor = new GenerateEquatableMembersWhenSubjectVisited();
-        var instance = new Subject.Graph(null!);
+        var instance = new Subject.Graph(default!);
         Action action = () => visitor.Observe(instance);
 
         // Act and Assert

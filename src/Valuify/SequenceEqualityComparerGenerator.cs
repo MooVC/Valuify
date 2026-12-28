@@ -51,21 +51,31 @@ namespace Valuify
                         .WithDefault($"new {comparer.ToSnippet(Configuration.Options.Types)}()"))
                     .WithMethods(equals => equals
                         .Named("Equals")
-                        .Accepts(parameter => parameter.Named("Left").OfType(typeof(IEnumerable)))
-                        .Accepts(parameter => parameter.Named("Right").OfType(typeof(IEnumerable)))
+                        .Accepts(parameter => parameter
+                            .Named("Left")
+                            .OfType(typeof(IEnumerable)))
+                        .Accepts(parameter => parameter
+                            .Named("Right")
+                            .OfType(typeof(IEnumerable)))
                         .Returns(Result.Void.OfType(typeof(bool)))
                         .WithBody(Snippet.From(Configuration.Options, EqualsEnumerableBody)))
                     .WithMethods(getHashCode => getHashCode
                         .Named("GetHashCode")
-                        .Accepts(parameter => parameter.Named("Enumerable").OfType(typeof(IEnumerable)))
+                        .Accepts(parameter => parameter
+                            .Named("Enumerable")
+                            .OfType(typeof(IEnumerable)))
                         .Returns(Result.Void.OfType(typeof(int)))
                         .WithBody(Snippet.From(Configuration.Options, GetHashCodeBody)))
                     .WithMethods(equals => equals
                         .Named("Equals")
                         .WithScope(Scopes.Private)
                         .WithExtensibility(Modifiers.Static)
-                        .Accepts(parameter => parameter.Named("Left").OfType(typeof(IEnumerator)))
-                        .Accepts(parameter => parameter.Named("Right").OfType(typeof(IEnumerator)))
+                        .Accepts(parameter => parameter
+                            .Named("Left")
+                            .OfType(typeof(IEnumerator)))
+                        .Accepts(parameter => parameter
+                            .Named("Right")
+                            .OfType(typeof(IEnumerator)))
                         .Returns(Result.Void.OfType(typeof(bool)))
                         .WithBody(Snippet.From(Configuration.Options, EqualsEnumeratorBody))))
                 .ToSnippet(Configuration.Options);

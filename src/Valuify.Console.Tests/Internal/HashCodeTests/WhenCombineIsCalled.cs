@@ -6,7 +6,7 @@ public sealed class WhenCombineIsCalled
     public void GivenANullArrayThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        Action action = () => HashCode.Combine(null!);
+        Action action = () => HashCode.Combine(default!);
 
         // Act
         ArgumentNullException exception = Should.Throw<ArgumentNullException>(action);
@@ -20,7 +20,7 @@ public sealed class WhenCombineIsCalled
     public void GivenANullElementThenItsHashIsZero()
     {
         // Arrange
-        object[] values = [null!];
+        object[] values = [default!];
 
         // Act
         int result = HashCode.Combine(values);
