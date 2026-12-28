@@ -31,8 +31,9 @@ public partial class GenerationInput
 
 ## Requirements
 
-- C# 2.0 or later for generated code.
-- .NET 10 SDK or later for building projects that reference Valuify. Generated code can target earlier frameworks.
+Valuify requires Roslyn 5.6 or later. Use Visual Studio 2026 version 18.6 or later, or build from the command line with .NET SDK 10.0.300 or later.
+
+These requirements apply to the build tools. The generated code supports C# 2.0 or later and can target earlier frameworks.
 
 ## Installation
 

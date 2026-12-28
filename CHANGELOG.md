@@ -6,8 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 # [Unreleased]
 
+# [2.0.0] - 2026-12-28
+
 ## Changed
 
+- **Breaking change** The minimum compiler is now Roslyn 5.6 (Visual Studio 2026 version 18.6 or .NET SDK 10.0.300). Generated code can still target earlier frameworks.
+- Lock build dependencies and test the packed generator with the minimum supported .NET SDK.
 - Update `MooVC.Syntax.CSharp` to `11.0.3` and use its type rendering for equality members whose type names end in `Attribute`.
 
 # [1.11.2] - 2026-12-10
