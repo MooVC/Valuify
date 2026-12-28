@@ -9,7 +9,7 @@ namespace Valuify.Syntax
     using Valuify.Model;
     using Valuify.Semantics;
 
-    using static Valuify.Syntax.ClassDeclarationSyntaxExtensions_ToSubject_Resources;
+    using static Valuify.Syntax.ClassDeclarationSyntaxExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ClassDeclarationSyntax"/>.

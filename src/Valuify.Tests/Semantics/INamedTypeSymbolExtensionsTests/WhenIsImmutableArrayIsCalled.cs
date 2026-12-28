@@ -3,7 +3,7 @@ namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_IsImmutableArray_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenIsImmutableArrayIsCalled
 {
@@ -11,7 +11,7 @@ public sealed class WhenIsImmutableArrayIsCalled
     public void GivenANullCompilationThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.IsImmutableArray(null!);
 
         // Act and Assert

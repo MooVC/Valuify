@@ -101,8 +101,8 @@ public sealed class WhenGetHashCodeIsCalled
         EmitResult emitted = compilation.Emit(stream);
         emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
 
-        Assembly assembly = Assembly.Load(stream.ToArray());
-        var create = assembly.GetType("Probe")!.GetMethod("Create")!.CreateDelegate<Func<string, int, int, object>>();
+        var assembly = Assembly.Load(stream.ToArray());
+        Func<string, int, int, object> create = assembly.GetType("Probe")!.GetMethod("Create")!.CreateDelegate<Func<string, int, int, object>>();
 
         // Act
         object first = create(owner, FirstValue, FirstEnumeration);

@@ -5,9 +5,6 @@ namespace Valuify.Semantics
     using Microsoft.CodeAnalysis;
     using Valuify.Model;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         private static IEnumerable<Property> GetAllProperties(this INamedTypeSymbol @class, Compilation compilation)

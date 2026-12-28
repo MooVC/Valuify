@@ -5,7 +5,7 @@ using MooVC.Syntax;
 using MooVC.Syntax.CSharp;
 using Valuify.Model;
 
-using static Valuify.Syntax.SubjectExtensions_ToSource_Resources;
+using static Valuify.Syntax.SubjectExtensions_Resources;
 using Type = System.Type;
 
 public sealed class WhenToSourceIsCalled

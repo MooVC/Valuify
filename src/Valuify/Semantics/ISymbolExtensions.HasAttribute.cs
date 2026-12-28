@@ -5,7 +5,7 @@ namespace Valuify.Semantics
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
 
-    using static Valuify.Semantics.ISymbolExtensions_HasAttribute_Resources;
+    using static Valuify.Semantics.ISymbolExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.

@@ -4,7 +4,7 @@ using Light.GuardClauses.Exceptions;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-using static Valuify.Syntax.SyntaxNodeExtensions_GetParent_Resources;
+using static Valuify.Syntax.SyntaxNodeExtensions_Resources;
 
 public sealed class WhenGetParentIsCalled
 {
@@ -12,7 +12,7 @@ public sealed class WhenGetParentIsCalled
     public void GivenADefaultContextThenAnArgumentDefaultExceptionIsThrown()
     {
         // Arrange
-        var syntax = SyntaxFactory.ClassDeclaration(nameof(WhenGetParentIsCalled));
+        ClassDeclarationSyntax syntax = SyntaxFactory.ClassDeclaration(nameof(WhenGetParentIsCalled));
         Action action = () => syntax.GetParent<TypeDeclarationSyntax>(default);
 
         // Act and Assert
@@ -23,7 +23,7 @@ public sealed class WhenGetParentIsCalled
     public void GivenADefaultContextWhenReturningTheParentThenAnArgumentDefaultExceptionIsThrown()
     {
         // Arrange
-        var syntax = SyntaxFactory.ClassDeclaration(nameof(WhenGetParentIsCalled));
+        ClassDeclarationSyntax syntax = SyntaxFactory.ClassDeclaration(nameof(WhenGetParentIsCalled));
         Action action = () => syntax.GetParent<TypeDeclarationSyntax>(default, out _);
 
         // Act and Assert

@@ -6,11 +6,8 @@ namespace Valuify.Semantics
     using Microsoft.CodeAnalysis;
     using Valuify.Model;
 
-    using static Valuify.Semantics.INamedTypeSymbolExtensions_GetProperties_Resources;
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>
@@ -18,6 +15,9 @@ namespace Valuify.Semantics
         /// </summary>
         /// <param name="class">
         /// The class from which the properties are to be retrieved.
+        /// </param>
+        /// <param name="compilation">
+        /// The compilation used to resolve the types and attributes of the properties.
         /// </param>
         /// <returns>
         /// The collection of <see cref="Property"/> for each property belonging to <paramref name="class"/>.

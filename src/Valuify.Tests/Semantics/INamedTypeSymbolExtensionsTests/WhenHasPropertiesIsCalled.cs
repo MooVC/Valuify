@@ -3,7 +3,7 @@ namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_HasProperties_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenHasPropertiesIsCalled
 {
@@ -22,7 +22,7 @@ public sealed class WhenHasPropertiesIsCalled
     public void GivenANullCompilationThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.HasProperties(null!, _ => true);
 
         // Act and Assert
@@ -33,7 +33,7 @@ public sealed class WhenHasPropertiesIsCalled
     public void GivenANullPredicateThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         var compilation = CSharpCompilation.Create(nameof(WhenHasPropertiesIsCalled));
         Action action = () => symbol.HasProperties(compilation, null!);
 

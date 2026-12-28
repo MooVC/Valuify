@@ -5,11 +5,8 @@ namespace Valuify.Semantics
     using Microsoft.CodeAnalysis;
     using Valuify.Model;
 
-    using static Valuify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>
@@ -22,7 +19,7 @@ namespace Valuify.Semantics
         /// The <see cref="Compilation"/> used to source related symbol for semantic extraction.
         /// </param>
         /// <param name="nesting">
-        /// The declaration syntax for the parents of the <paramref name="syntax"/>.
+        /// The types that contain <paramref name="class"/>.
         /// </param>
         /// <param name="type">
         /// The type reference as resolved in the subject's declaration.

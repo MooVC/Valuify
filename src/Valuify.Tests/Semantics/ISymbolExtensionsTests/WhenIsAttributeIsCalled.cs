@@ -1,7 +1,7 @@
 namespace Valuify.Semantics.ISymbolExtensionsTests;
 
 using Light.GuardClauses.Exceptions;
-using static Valuify.Semantics.ISymbolExtensions_IsAttribute_Resources;
+using static Valuify.Semantics.ISymbolExtensions_Resources;
 using ISymbol = Microsoft.CodeAnalysis.ISymbol;
 
 public sealed class WhenIsAttributeIsCalled
@@ -23,7 +23,7 @@ public sealed class WhenIsAttributeIsCalled
     public void GivenAnInvalidNameThenAnExceptionIsThrown(string? name, Type expected)
     {
         // Arrange
-        var symbol = Substitute.For<ISymbol>();
+        ISymbol symbol = Substitute.For<ISymbol>();
         Action action = () => symbol.IsAttribute(name!);
 
         // Act and Assert

@@ -1,6 +1,6 @@
 namespace Valuify.Semantics.ISymbolExtensionsTests;
 
-using static Valuify.Semantics.ISymbolExtensions_IsValuify_Resources;
+using static Valuify.Semantics.ISymbolExtensions_Resources;
 
 public sealed class WhenIsValuifyIsCalled
 {

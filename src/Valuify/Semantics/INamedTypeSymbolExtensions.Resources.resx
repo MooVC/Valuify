@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CanOverrideClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check whether a method can be overridden.</value>
+  </data>
+  <data name="CanOverrideEqualsClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check whether Equals can be overridden.</value>
+  </data>
+  <data name="CanOverrideGetHashCodeClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check whether GetHashCode can be overridden.</value>
+  </data>
+  <data name="CanOverrideNameRequired" xml:space="preserve">
+    <value>The method name must contain a non-whitespace character.</value>
+  </data>
+  <data name="CanOverrideReturnInvalid" xml:space="preserve">
+    <value>The return type must be a defined special type.</value>
+  </data>
+  <data name="CanOverrideToStringClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check whether ToString can be overridden.</value>
+  </data>
+  <data name="GetPropertiesClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to collect properties.</value>
+  </data>
+  <data name="GetPropertiesCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to collect properties.</value>
+  </data>
+  <data name="HasEqualityOperatorClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for an equality operator.</value>
+  </data>
+  <data name="HasEquatableClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for a typed Equals method.</value>
+  </data>
+  <data name="HasInequalityOperatorClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for an inequality operator.</value>
+  </data>
+  <data name="HasOverrideClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for a method override.</value>
+  </data>
+  <data name="HasOverrideNameRequired" xml:space="preserve">
+    <value>The method name must contain a non-whitespace character.</value>
+  </data>
+  <data name="HasOverrideReturnInvalid" xml:space="preserve">
+    <value>The return type must be a defined special type.</value>
+  </data>
+  <data name="HasPropertiesClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for matching properties.</value>
+  </data>
+  <data name="HasPropertiesCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to check for matching properties.</value>
+  </data>
+  <data name="HasPropertiesPredicateRequired" xml:space="preserve">
+    <value>A predicate is required to select the matching properties.</value>
+  </data>
+  <data name="HasValuifyClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for the Valuify attribute.</value>
+  </data>
+  <data name="HasValuifyCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to check for the Valuify attribute.</value>
+  </data>
+  <data name="HasValuifySymbolRequired" xml:space="preserve">
+    <value>A named type symbol is required to inspect its attributes.</value>
+  </data>
+  <data name="InheritsSealedClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for a sealed override in a base type.</value>
+  </data>
+  <data name="InheritsSealedEqualsClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for a sealed Equals override in a base type.</value>
+  </data>
+  <data name="InheritsSealedGetHashCodeClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for a sealed GetHashCode override in a base type.</value>
+  </data>
+  <data name="InheritsSealedNameRequired" xml:space="preserve">
+    <value>The method name must contain a non-whitespace character.</value>
+  </data>
+  <data name="InheritsSealedReturnInvalid" xml:space="preserve">
+    <value>The return type must be a defined special type.</value>
+  </data>
+  <data name="IsEquatableClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to check for an IEquatable implementation.</value>
+  </data>
+  <data name="IsEquatableCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to check for an IEquatable implementation.</value>
+  </data>
+  <data name="IsImmutableArrayCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to identify an immutable array.</value>
+  </data>
+  <data name="IsImmutableArrayTypeRequired" xml:space="preserve">
+    <value>A named type symbol is required to identify an immutable array.</value>
+  </data>
+  <data name="IsSupportedNestingRequired" xml:space="preserve">
+    <value>A stack is required to record the containing types.</value>
+  </data>
+  <data name="IsSupportedSymbolRequired" xml:space="preserve">
+    <value>A named type symbol is required to check whether the type supports generation.</value>
+  </data>
+  <data name="ToSubjectClassRequired" xml:space="preserve">
+    <value>A named type symbol is required to create a generation subject.</value>
+  </data>
+  <data name="ToSubjectCompilationRequired" xml:space="preserve">
+    <value>A compilation is required to create a generation subject.</value>
+  </data>
+  <data name="ToSubjectNestingRequired" xml:space="preserve">
+    <value>The list of containing types is required.</value>
+  </data>
+  <data name="ToSubjectTypeRequired" xml:space="preserve">
+    <value>The subject type reference must contain a non-whitespace character.</value>
+  </data>
+</root>

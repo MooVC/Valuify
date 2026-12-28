@@ -52,7 +52,7 @@ namespace Valuify.Visitors
                 .Select(property => string.Format(PropertyCondition, GetComparer(property), property.Name));
 
             string conditions = string.Join(Conditional, comparisons.DefaultIfEmpty("true"));
-            Snippet body = Snippet.From(Configuration.Options, string.Format(Body, conditions));
+            var body = Snippet.From(Configuration.Options, string.Format(Body, conditions));
             Symbol parameterType = (Qualification)(Moniker)subject.Type;
             const string Hint = "IEquatable.Equals";
 

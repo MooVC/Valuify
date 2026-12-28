@@ -3,7 +3,7 @@ namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 using Light.GuardClauses.Exceptions;
 using Microsoft.CodeAnalysis;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_CanOverride_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenCanOverrideIsCalled
 {
@@ -24,7 +24,7 @@ public sealed class WhenCanOverrideIsCalled
     public void GivenAnInvalidNameThenAnExceptionIsThrown(string? name, Type expected)
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.CanOverride(name!, SpecialType.System_String);
 
         // Act and Assert
@@ -35,7 +35,7 @@ public sealed class WhenCanOverrideIsCalled
     public void GivenAnUndefinedReturnTypeThenAnEnumValueNotDefinedExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.CanOverride(nameof(ToString), (SpecialType)(-1));
 
         // Act and Assert

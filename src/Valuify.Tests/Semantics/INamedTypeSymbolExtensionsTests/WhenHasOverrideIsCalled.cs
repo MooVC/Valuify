@@ -3,7 +3,7 @@ namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 using Light.GuardClauses.Exceptions;
 using Microsoft.CodeAnalysis;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_HasOverride_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenHasOverrideIsCalled
 {
@@ -24,7 +24,7 @@ public sealed class WhenHasOverrideIsCalled
     public void GivenAnInvalidNameThenAnExceptionIsThrown(string? name, Type expected)
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.HasOverride(name!, SpecialType.System_String);
 
         // Act and Assert
@@ -35,7 +35,7 @@ public sealed class WhenHasOverrideIsCalled
     public void GivenAnUndefinedReturnTypeThenAnEnumValueNotDefinedExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.HasOverride(nameof(ToString), (SpecialType)(-1));
 
         // Act and Assert

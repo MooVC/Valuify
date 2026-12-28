@@ -8,11 +8,8 @@ namespace Valuify.Semantics
     using Valuify.Model;
     using Valuify.Syntax;
 
-    using static Valuify.Semantics.INamedTypeSymbolExtensions_IsSupported_Resources;
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>
@@ -22,7 +19,7 @@ namespace Valuify.Semantics
         /// The symbol for the type to be checked for Valuify support.
         /// </param>
         /// <param name="nesting">
-        /// The declaration syntax for the parents of the <paramref name="syntax"/>.
+        /// The stack that receives the enclosing types of <paramref name="symbol"/>.
         /// </param>
         /// <returns>
         /// <see langword="true"/> if the type is annotated and partial, otherwise <see langword="false"/>.

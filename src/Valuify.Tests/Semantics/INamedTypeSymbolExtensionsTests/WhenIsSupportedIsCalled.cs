@@ -3,7 +3,7 @@ namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Valuify.Model;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_IsSupported_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenIsSupportedIsCalled
 {
@@ -11,7 +11,7 @@ public sealed class WhenIsSupportedIsCalled
     public void GivenANullNestingStackThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.IsSupported(null!);
 
         // Act and Assert

@@ -38,7 +38,7 @@ internal static class SnippetCases
             if (field.GetValue(null) is Snippets snippets)
             {
                 string declaration = field.DeclaringType!.FullName![(_declarationsNamespace.Length + 1)..].Replace('+', '.');
-                var variant = 0;
+                int variant = 0;
 
                 foreach (Expectations expectation in snippets.Render(extensions))
                 {

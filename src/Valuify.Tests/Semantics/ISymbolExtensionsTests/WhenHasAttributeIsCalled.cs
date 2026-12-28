@@ -1,6 +1,6 @@
 namespace Valuify.Semantics.ISymbolExtensionsTests;
 
-using static Valuify.Semantics.ISymbolExtensions_HasAttribute_Resources;
+using static Valuify.Semantics.ISymbolExtensions_Resources;
 using ISymbol = Microsoft.CodeAnalysis.ISymbol;
 
 public sealed class WhenHasAttributeIsCalled
@@ -9,7 +9,7 @@ public sealed class WhenHasAttributeIsCalled
     public void GivenANullPredicateThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<ISymbol>();
+        ISymbol symbol = Substitute.For<ISymbol>();
         Action action = () => symbol.HasAttribute(null!);
 
         // Act and Assert

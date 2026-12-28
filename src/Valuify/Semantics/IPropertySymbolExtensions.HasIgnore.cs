@@ -3,7 +3,7 @@ namespace Valuify.Semantics
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
 
-    using static Valuify.Semantics.IPropertySymbolExtensions_HasIgnore_Resources;
+    using static Valuify.Semantics.IPropertySymbolExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="IPropertySymbol"/>.

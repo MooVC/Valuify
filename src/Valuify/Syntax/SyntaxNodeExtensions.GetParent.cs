@@ -5,7 +5,7 @@ namespace Valuify.Syntax
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Diagnostics;
 
-    using static Valuify.Syntax.SyntaxNodeExtensions_GetParent_Resources;
+    using static Valuify.Syntax.SyntaxNodeExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="SyntaxNode"/>.

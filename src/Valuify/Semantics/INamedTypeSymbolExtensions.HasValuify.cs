@@ -3,11 +3,8 @@ namespace Valuify.Semantics
     using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
 
-    using static Valuify.Semantics.INamedTypeSymbolExtensions_HasValuify_Resources;
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="ISymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>

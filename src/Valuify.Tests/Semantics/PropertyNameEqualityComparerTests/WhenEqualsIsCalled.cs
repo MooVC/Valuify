@@ -22,7 +22,7 @@ public sealed class WhenEqualsIsCalled
     {
         // Arrange
         PropertyNameEqualityComparer comparer = PropertyNameEqualityComparer.Instance;
-        var property = Substitute.For<IPropertySymbol>();
+        IPropertySymbol property = Substitute.For<IPropertySymbol>();
 
         // Act
         bool left = comparer.Equals(null!, property);

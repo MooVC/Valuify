@@ -1,8 +1,9 @@
 namespace Valuify.Syntax.ClassDeclarationSyntaxExtensionsTests;
 
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-using static Valuify.Syntax.ClassDeclarationSyntaxExtensions_ToSubject_Resources;
+using static Valuify.Syntax.ClassDeclarationSyntaxExtensions_Resources;
 
 public sealed class WhenToSubjectIsCalled
 {
@@ -10,7 +11,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenANullCompilationThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var syntax = SyntaxFactory.ClassDeclaration(nameof(WhenToSubjectIsCalled));
+        ClassDeclarationSyntax syntax = SyntaxFactory.ClassDeclaration(nameof(WhenToSubjectIsCalled));
         Action action = () => syntax.ToSubject(null!, default);
 
         // Act and Assert

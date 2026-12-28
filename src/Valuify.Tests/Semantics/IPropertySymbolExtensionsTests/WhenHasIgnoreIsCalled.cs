@@ -1,6 +1,6 @@
 namespace Valuify.Semantics.IPropertySymbolExtensionsTests;
 
-using static Valuify.Semantics.IPropertySymbolExtensions_HasIgnore_Resources;
+using static Valuify.Semantics.IPropertySymbolExtensions_Resources;
 
 public sealed class WhenHasIgnoreIsCalled
 {

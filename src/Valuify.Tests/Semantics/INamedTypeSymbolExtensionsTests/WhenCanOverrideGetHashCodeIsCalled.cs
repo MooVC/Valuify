@@ -1,6 +1,6 @@
 namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_CanOverrideGetHashCode_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenCanOverrideGetHashCodeIsCalled
 {

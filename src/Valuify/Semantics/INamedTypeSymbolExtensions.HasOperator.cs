@@ -3,9 +3,6 @@ namespace Valuify.Semantics
     using System.Linq;
     using Microsoft.CodeAnalysis;
 
-    /// <summary>
-    /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
-    /// </summary>
     internal static partial class INamedTypeSymbolExtensions
     {
         /// <summary>

@@ -10,7 +10,7 @@ public sealed class WhenGetHashCodeIsCalled
     public void GivenANullNameThenAnArgumentExceptionIsThrown()
     {
         // Arrange
-        var property = Substitute.For<IPropertySymbol>();
+        IPropertySymbol property = Substitute.For<IPropertySymbol>();
         _ = property.Name.Returns((string)null!);
         Action action = () => PropertyNameEqualityComparer.Instance.GetHashCode(property);
 

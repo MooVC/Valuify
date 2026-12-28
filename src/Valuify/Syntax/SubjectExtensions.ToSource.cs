@@ -5,7 +5,7 @@ namespace Valuify.Syntax
     using MooVC.Syntax.CSharp;
     using Valuify.Model;
 
-    using static Valuify.Syntax.SubjectExtensions_ToSource_Resources;
+    using static Valuify.Syntax.SubjectExtensions_Resources;
 
     /// <summary>
     /// Builds partial class declarations for the subject's generated members.
@@ -20,7 +20,7 @@ namespace Valuify.Syntax
 
             // The comparison renderer takes its left operand from the containing type's declaration.
             Class operand = Class.Undefined.Named((Declaration)subject.Type);
-            Snippet member = comparison.ToSnippet(Configuration.Options, operand);
+            var member = comparison.ToSnippet(Configuration.Options, operand);
 
             return subject.ToSource(hint, member);
         }

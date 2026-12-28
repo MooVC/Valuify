@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Valuify.Model;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenToSubjectIsCalled
 {
@@ -24,7 +24,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenANullCompilationThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.ToSubject(null!, [], nameof(Subject));
 
         // Act and Assert
@@ -35,7 +35,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenANullNestingListThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         var compilation = CSharpCompilation.Create(nameof(WhenToSubjectIsCalled));
         Action action = () => symbol.ToSubject(compilation, null!, nameof(Subject));
 
@@ -50,7 +50,7 @@ public sealed class WhenToSubjectIsCalled
     public void GivenAnInvalidTypeThenAnExceptionIsThrown(string? type, Type expected)
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         var compilation = CSharpCompilation.Create(nameof(WhenToSubjectIsCalled));
         Action action = () => symbol.ToSubject(compilation, [], type!);
 

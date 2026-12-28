@@ -185,7 +185,7 @@ public sealed class WhenExecuted
         EmitResult emitted = generated.Emit(stream);
 
         emitted.Success.ShouldBeTrue(string.Join(Environment.NewLine, emitted.Diagnostics));
-        Assembly assembly = Assembly.Load(stream.ToArray());
+        var assembly = Assembly.Load(stream.ToArray());
         MethodInfo method = assembly.GetType("Testing.EqualityProbe")!.GetMethod("Run")!;
         return method.CreateDelegate<Func<TResult>>()();
     }

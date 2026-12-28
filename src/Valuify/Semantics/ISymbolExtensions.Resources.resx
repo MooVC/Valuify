@@ -10,4 +10,16 @@
   <data name="HasAttributeSymbolRequired" xml:space="preserve">
     <value>A symbol is required to inspect its attributes.</value>
   </data>
+  <data name="IsAttributeNameRequired" xml:space="preserve">
+    <value>The attribute name must contain a non-whitespace character.</value>
+  </data>
+  <data name="IsAttributeSymbolRequired" xml:space="preserve">
+    <value>A symbol is required to identify the attribute.</value>
+  </data>
+  <data name="IsIgnoreSymbolRequired" xml:space="preserve">
+    <value>A symbol is required to identify the Ignore attribute.</value>
+  </data>
+  <data name="IsValuifySymbolRequired" xml:space="preserve">
+    <value>A symbol is required to identify the Valuify attribute.</value>
+  </data>
 </root>

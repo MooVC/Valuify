@@ -3,7 +3,7 @@ namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-using static Valuify.Semantics.INamedTypeSymbolExtensions_IsEquatable_Resources;
+using static Valuify.Semantics.INamedTypeSymbolExtensions_Resources;
 
 public sealed class WhenIsEquatableIsCalled
 {
@@ -22,7 +22,7 @@ public sealed class WhenIsEquatableIsCalled
     public void GivenANullCompilationThenAnArgumentNullExceptionIsThrown()
     {
         // Arrange
-        var symbol = Substitute.For<INamedTypeSymbol>();
+        INamedTypeSymbol symbol = Substitute.For<INamedTypeSymbol>();
         Action action = () => symbol.IsEquatable(null!);
 
         // Act and Assert

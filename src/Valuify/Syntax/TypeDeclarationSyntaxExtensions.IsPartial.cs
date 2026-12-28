@@ -6,7 +6,7 @@ namespace Valuify.Syntax
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-    using static Valuify.Syntax.TypeDeclarationSyntaxExtensions_IsPartial_Resources;
+    using static Valuify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.

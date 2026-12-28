@@ -1,6 +1,6 @@
 namespace Valuify.Syntax.TypeDeclarationSyntaxExtensionsTests;
 
-using static Valuify.Syntax.TypeDeclarationSyntaxExtensions_IsPartial_Resources;
+using static Valuify.Syntax.TypeDeclarationSyntaxExtensions_Resources;
 
 public sealed class WhenIsPartialIsCalled
 {
