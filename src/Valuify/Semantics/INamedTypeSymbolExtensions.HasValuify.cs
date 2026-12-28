@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_HasValuify_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -18,7 +21,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool HasValuify(this INamedTypeSymbol symbol)
         {
-            return symbol.HasAttribute(attribute => attribute.AttributeClass.IsValuify());
+            _ = symbol.MustNotBeNull(message: HasValuifySymbolRequired);
+
+            return symbol.HasAttribute(attribute => attribute.AttributeClass?.IsValuify() == true);
         }
 
         /// <summary>
@@ -32,6 +37,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool HasValuify(this INamedTypeSymbol @class, Compilation compilation)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), HasValuifyClassRequired));
+            _ = compilation.MustNotBeNull(message: HasValuifyCompilationRequired);
+
             return SymbolEqualityComparer.Default.Equals(@class.ContainingAssembly, compilation.Assembly)
                 && @class.HasValuify();
         }

@@ -1,0 +1,43 @@
+namespace Valuify.Semantics.INamedTypeSymbolExtensionsTests;
+
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+
+using static Valuify.Semantics.INamedTypeSymbolExtensions_HasProperties_Resources;
+
+public sealed class WhenHasPropertiesIsCalled
+{
+    [Test]
+    public void GivenANullClassThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var compilation = CSharpCompilation.Create(nameof(WhenHasPropertiesIsCalled));
+        Action action = () => INamedTypeSymbolExtensions.HasProperties(null!, compilation, _ => true);
+
+        // Act and Assert
+        GuardAssert.Throws<ArgumentNullException>(action, "class", HasPropertiesClassRequired);
+    }
+
+    [Test]
+    public void GivenANullCompilationThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var symbol = Substitute.For<INamedTypeSymbol>();
+        Action action = () => symbol.HasProperties(null!, _ => true);
+
+        // Act and Assert
+        GuardAssert.Throws<ArgumentNullException>(action, "compilation", HasPropertiesCompilationRequired);
+    }
+
+    [Test]
+    public void GivenANullPredicateThenAnArgumentNullExceptionIsThrown()
+    {
+        // Arrange
+        var symbol = Substitute.For<INamedTypeSymbol>();
+        var compilation = CSharpCompilation.Create(nameof(WhenHasPropertiesIsCalled));
+        Action action = () => symbol.HasProperties(compilation, null!);
+
+        // Act and Assert
+        GuardAssert.Throws<ArgumentNullException>(action, "predicate", HasPropertiesPredicateRequired);
+    }
+}

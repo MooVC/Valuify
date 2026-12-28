@@ -1,7 +1,10 @@
 namespace Valuify.Semantics
 {
     using System;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_CanOverride_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -31,6 +34,10 @@ namespace Valuify.Semantics
         /// </remarks>
         public static bool CanOverride(this INamedTypeSymbol @class, string name, SpecialType @return, Predicate<IMethodSymbol> predicate = default)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), CanOverrideClassRequired));
+            _ = name.MustNotBeNullOrWhiteSpace(message: CanOverrideNameRequired);
+            _ = @return.MustBeValidEnumValue(_ => GuardExceptions.Undefined(nameof(@return), CanOverrideReturnInvalid));
+
             predicate = predicate ?? (method => method.Parameters.Length == 0);
 
             return !(@class.HasOverride(name, @return, predicate: predicate)

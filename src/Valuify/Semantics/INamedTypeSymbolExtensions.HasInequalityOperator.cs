@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_HasInequalityOperator_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -20,6 +23,8 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool HasInequalityOperator(this INamedTypeSymbol @class)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), HasInequalityOperatorClassRequired));
+
             return @class.HasOperator(InequalityOperatorName);
         }
     }

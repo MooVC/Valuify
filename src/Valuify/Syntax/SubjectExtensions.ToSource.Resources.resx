@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ToSourceComparisonRequired" xml:space="preserve">
+    <value>A comparison operator is required.</value>
+  </data>
+  <data name="ToSourceContractRequired" xml:space="preserve">
+    <value>An interface contract is required.</value>
+  </data>
+  <data name="ToSourceHintRequired" xml:space="preserve">
+    <value>The source hint name must contain a non-whitespace character.</value>
+  </data>
+  <data name="ToSourceMemberRequired" xml:space="preserve">
+    <value>A source member is required.</value>
+  </data>
+  <data name="ToSourceMethodRequired" xml:space="preserve">
+    <value>A method declaration is required.</value>
+  </data>
+  <data name="ToSourceSubjectRequired" xml:space="preserve">
+    <value>A subject is required to generate a partial class.</value>
+  </data>
+</root>

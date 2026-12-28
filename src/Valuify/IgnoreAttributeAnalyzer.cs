@@ -1,6 +1,5 @@
 namespace Valuify
 {
-    using System;
     using System.Collections.Immutable;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -53,11 +52,6 @@ namespace Valuify
 
         private static bool IsViolatingMissingValuifyRule(AttributeSyntax attribute, SyntaxNodeAnalysisContext context, out string @class)
         {
-            if (attribute is null)
-            {
-                throw new ArgumentNullException(nameof(attribute));
-            }
-
             ISymbol parent = attribute.GetParent<TypeDeclarationSyntax>(context);
 
             if (!(parent is INamedTypeSymbol type) || type.HasValuify())

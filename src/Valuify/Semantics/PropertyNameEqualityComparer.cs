@@ -2,7 +2,10 @@ namespace Valuify.Semantics
 {
     using System;
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.PropertyNameEqualityComparer_Resources;
 
     internal sealed class PropertyNameEqualityComparer
         : IEqualityComparer<IPropertySymbol>
@@ -42,7 +45,10 @@ namespace Valuify.Semantics
         /// <returns>A 32-bit signed integer hash code for the specified property symbol.</returns>
         public int GetHashCode(IPropertySymbol obj)
         {
-            return StringComparer.Ordinal.GetHashCode(obj.Name);
+            _ = obj.MustNotBeNull(message: GetHashCodeObjRequired);
+            string name = obj.Name.MustNotBeNull(() => GuardExceptions.Invalid(nameof(obj), GetHashCodeNameRequired));
+
+            return StringComparer.Ordinal.GetHashCode(name);
         }
     }
 }

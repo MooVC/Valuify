@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_IsImmutableArray_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -23,6 +26,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool IsImmutableArray(this INamedTypeSymbol type, Compilation compilation)
         {
+            _ = type.MustNotBeNull(message: IsImmutableArrayTypeRequired);
+            _ = compilation.MustNotBeNull(message: IsImmutableArrayCompilationRequired);
+
             INamedTypeSymbol immutableArray = compilation.GetTypeByMetadataName(ImmutableArrayTypeName);
 
             if (immutableArray is null)

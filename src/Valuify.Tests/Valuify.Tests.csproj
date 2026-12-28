@@ -11,6 +11,7 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="$(RoslynVersion)" />
     <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" VersionOverride="$(RoslynVersion)" PrivateAssets="all" />
+    <PackageReference Include="Light.GuardClauses" PrivateAssets="all" />
     <PackageReference Include="MooVC.Syntax.CSharp" PrivateAssets="all" />
     <Compile Update="Snippets/Declarations/AnnotatedEquatable.Collection.Expected.cs">
       <DependentUpon>Snippets/Declarations/AnnotatedEquatable.cs</DependentUpon>

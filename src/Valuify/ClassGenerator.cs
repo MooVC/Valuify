@@ -4,11 +4,14 @@ namespace Valuify
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using MooVC.Syntax;
     using Valuify.Model;
     using Valuify.Syntax;
+
+    using static Valuify.ClassGenerator_Resources;
 
     /// <summary>
     /// Generates source for a class that is annotated with the Valuify attribute.
@@ -22,6 +25,8 @@ namespace Valuify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             IncrementalValuesProvider<ClassDeclarationSyntax> classes = context
                 .SyntaxProvider
                 .CreateSyntaxProvider(predicate: IsMatch, transform: Transform)

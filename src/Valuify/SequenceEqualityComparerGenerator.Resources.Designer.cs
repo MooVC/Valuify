@@ -109,5 +109,14 @@ namespace Valuify {
                 return ResourceManager.GetString("GetHashCodeBody", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An initialized generator context is required to register source generation.
+        /// </summary>
+        internal static string InitializeContextRequired {
+            get {
+                return ResourceManager.GetString("InitializeContextRequired", resourceCulture);
+            }
+        }
     }
 }

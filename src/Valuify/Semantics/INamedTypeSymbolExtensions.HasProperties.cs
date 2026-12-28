@@ -2,8 +2,11 @@ namespace Valuify.Semantics
 {
     using System;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Valuify.Model;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_HasProperties_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -27,6 +30,10 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool HasProperties(this INamedTypeSymbol @class, Compilation compilation, Func<Property, bool> predicate)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), HasPropertiesClassRequired));
+            _ = compilation.MustNotBeNull(message: HasPropertiesCompilationRequired);
+            _ = predicate.MustNotBeNull(message: HasPropertiesPredicateRequired);
+
             return @class
                 .GetAllProperties(compilation)
                 .Any(predicate);

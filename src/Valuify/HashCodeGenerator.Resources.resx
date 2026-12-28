@@ -118,7 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="CombineBody" xml:space="preserve">
-    <value>const int HashSeed = 0x1505;
+    <value>if (global::System.Object.ReferenceEquals(values, null))
+{
+    throw new global::System.ArgumentNullException("values", "The array of values to combine cannot be null.");
+}
+
+const int HashSeed = 0x1505;
 
 int hash = HashSeed;
 
@@ -173,5 +178,8 @@ unchecked
 {
     return (hash * HashPrime) + other;
 }</value>
+  </data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>An initialized generator context is required to register source generation.</value>
   </data>
 </root>

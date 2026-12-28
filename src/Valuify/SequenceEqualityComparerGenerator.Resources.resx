@@ -149,4 +149,7 @@ return Equals(left.GetEnumerator(), right.GetEnumerator());</value>
 
 return !right.MoveNext();</value>
   </data>
+  <data name="InitializeContextRequired" xml:space="preserve">
+    <value>An initialized generator context is required to register source generation.</value>
+  </data>
 </root>

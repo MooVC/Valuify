@@ -2,10 +2,13 @@ namespace Valuify.Semantics
 {
     using System.Collections.Generic;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using Valuify.Model;
     using Valuify.Syntax;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_IsSupported_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -26,6 +29,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool IsSupported(this INamedTypeSymbol symbol, Stack<Nesting> nesting)
         {
+            _ = symbol.MustNotBeNull(message: IsSupportedSymbolRequired);
+            _ = nesting.MustNotBeNull(message: IsSupportedNestingRequired);
+
             if (!symbol.HasValuify())
             {
                 return false;

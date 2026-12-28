@@ -1,7 +1,10 @@
 namespace Valuify.Semantics
 {
     using System;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_InheritsSealed_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -31,6 +34,10 @@ namespace Valuify.Semantics
         /// </remarks>
         public static bool InheritsSealed(this INamedTypeSymbol @class, string name, SpecialType @return, Predicate<IMethodSymbol> predicate = default)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), InheritsSealedClassRequired));
+            _ = name.MustNotBeNullOrWhiteSpace(message: InheritsSealedNameRequired);
+            _ = @return.MustBeValidEnumValue(_ => GuardExceptions.Undefined(nameof(@return), InheritsSealedReturnInvalid));
+
             predicate = predicate ?? (method => method.Parameters.Length == 0);
 
             for (INamedTypeSymbol @base = @class.BaseType; !(@base is null || @base.SpecialType == SpecialType.System_Object); @base = @base.BaseType)

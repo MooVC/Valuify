@@ -2,8 +2,11 @@ namespace Valuify
 {
     using System;
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Valuify.Model;
     using Valuify.Visitors;
+
+    using static Valuify.GenerationServices_Resources;
 
     /// <summary>
     /// Provides the source generation visitors to the model navigator.
@@ -24,6 +27,8 @@ namespace Valuify
         /// <inheritdoc/>
         public object GetService(Type serviceType)
         {
+            _ = serviceType.MustNotBeNull(message: GetServiceServiceTypeRequired);
+
             return serviceType == typeof(IEnumerable<ISubjectVisitor<Subject.Graph, Source>>) ? _visitors : null;
         }
     }

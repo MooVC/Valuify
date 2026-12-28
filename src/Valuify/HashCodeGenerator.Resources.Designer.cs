@@ -61,7 +61,12 @@ namespace Valuify {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to const int HashSeed = 0x1505;
+        ///   Looks up a localized string similar to if (global::System.Object.ReferenceEquals(values, null))
+        ///{
+        ///    throw new global::System.ArgumentNullException(&quot;values&quot;, &quot;The array of values to combine cannot be null.&quot;);
+        ///}
+        ///
+        ///const int HashSeed = 0x1505;
         ///
         ///int hash = HashSeed;
         ///
@@ -144,6 +149,15 @@ namespace Valuify {
         internal static string PerformCombineBody {
             get {
                 return ResourceManager.GetString("PerformCombineBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An initialized generator context is required to register source generation.
+        /// </summary>
+        internal static string InitializeContextRequired {
+            get {
+                return ResourceManager.GetString("InitializeContextRequired", resourceCulture);
             }
         }
     }

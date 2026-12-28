@@ -2,6 +2,7 @@ namespace Valuify.Visitors
 {
     using System.Collections.Generic;
     using Graphify;
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using Valuify.Model;
@@ -18,8 +19,14 @@ namespace Valuify.Visitors
         /// <inheritdoc/>
         public IEnumerable<Source> Observe(Subject.Graph instance)
         {
-            Subject subject = ((IGraph<Subject>)instance).Root;
+            IGraph<Subject> graph = instance.MustNotBeNull(message: ObserveInstanceRequired);
+            Subject subject = graph.Root.MustNotBeNull(() => GuardExceptions.Invalid(nameof(instance), ObserveRootRequired));
 
+            return Generate(subject);
+        }
+
+        private static IEnumerable<Source> Generate(Subject subject)
+        {
             if (subject.HasEqualityOperator)
             {
                 yield break;

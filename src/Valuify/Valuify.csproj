@@ -22,6 +22,7 @@
     <!-- Register bundled dependencies with Roslyn, but leave compiler-provided assemblies to the host. -->
     <Analyzer Include="$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/*.dll"
               Exclude="$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/Graphify.dll;$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/Microsoft.CodeAnalysis*.dll;$(NuGetPackageRoot)/graphify/$(GraphifyBootstrapVersion)/analyzers/dotnet/cs/System.Collections.Immutable.dll" />
+    <PackageReference Include="Light.GuardClauses" PrivateAssets="all" />
     <PackageReference Include="MooVC.Syntax.CSharp" PrivateAssets="all" />
     <PackageReference Include="System.Collections.Immutable" PrivateAssets="all" />
   </ItemGroup>
@@ -117,6 +118,14 @@
     <EmbeddedResource Update="ValuifyAttributeAnalyzer.Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>ValuifyAttributeAnalyzer.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Generate accessors during the build for resources without a checked-in designer. -->
+    <EmbeddedResource Update="**/*.Resources.resx">
+      <StronglyTypedLanguage Condition="'%(Generator)' == ''">C#</StronglyTypedLanguage>
+      <StronglyTypedClassName Condition="'%(Generator)' == ''">%(Filename)</StronglyTypedClassName>
+      <StronglyTypedNamespace Condition="'%(Generator)' == ''">$([System.String]::Copy('$(RootNamespace).%(RelativeDir)').Replace('\','.').Replace('/','.').TrimEnd('.'))</StronglyTypedNamespace>
     </EmbeddedResource>
   </ItemGroup>
   <Target Name="ResolveAnalyzerDependencies" DependsOnTargets="ResolveReferences">

@@ -2,8 +2,11 @@ namespace Valuify.Semantics
 {
     using System.Collections.Generic;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Valuify.Model;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_GetProperties_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -21,6 +24,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static IReadOnlyList<Property> GetProperties(this INamedTypeSymbol @class, Compilation compilation)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), GetPropertiesClassRequired));
+            _ = compilation.MustNotBeNull(message: GetPropertiesCompilationRequired);
+
             return @class
                 .GetAllProperties(compilation)
                 .ToArray();

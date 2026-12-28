@@ -1,9 +1,12 @@
 namespace Valuify.Syntax
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+    using static Valuify.Syntax.TypeDeclarationSyntaxExtensions_IsPartial_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="TypeDeclarationSyntax"/>.
@@ -21,6 +24,8 @@ namespace Valuify.Syntax
         /// </returns>
         public static bool IsPartial(this TypeDeclarationSyntax syntax)
         {
+            _ = syntax.MustNotBeNull(message: IsPartialSyntaxRequired);
+
             return syntax.Modifiers.Any(modifier => modifier.IsKind(SyntaxKind.PartialKeyword));
         }
     }

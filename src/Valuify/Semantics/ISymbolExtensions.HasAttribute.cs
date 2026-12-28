@@ -2,7 +2,10 @@ namespace Valuify.Semantics
 {
     using System;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.ISymbolExtensions_HasAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -23,6 +26,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool HasAttribute(this ISymbol symbol, Predicate<AttributeData> predicate)
         {
+            _ = symbol.MustNotBeNull(message: HasAttributeSymbolRequired);
+            _ = predicate.MustNotBeNull(message: HasAttributePredicateRequired);
+
             return symbol
                 .GetAttributes()
                 .Any(attribute => predicate(attribute));

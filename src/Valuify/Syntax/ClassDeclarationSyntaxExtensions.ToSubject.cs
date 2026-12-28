@@ -2,11 +2,14 @@ namespace Valuify.Syntax
 {
     using System.Collections.Generic;
     using System.Threading;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.CSharp;
     using Microsoft.CodeAnalysis.CSharp.Syntax;
     using Valuify.Model;
     using Valuify.Semantics;
+
+    using static Valuify.Syntax.ClassDeclarationSyntaxExtensions_ToSubject_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ClassDeclarationSyntax"/>.
@@ -35,9 +38,12 @@ namespace Valuify.Syntax
         /// </returns>
         public static Subject ToSubject(this ClassDeclarationSyntax syntax, Compilation compilation, CancellationToken cancellationToken)
         {
+            _ = syntax.MustNotBeNull(message: ToSubjectSyntaxRequired);
+            _ = compilation.MustNotBeNull(message: ToSubjectCompilationRequired);
+
             var nesting = new Stack<Nesting>();
 
-            if (syntax is null || !syntax.IsPartial())
+            if (!syntax.IsPartial())
             {
                 return default;
             }

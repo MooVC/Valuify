@@ -1,8 +1,11 @@
 namespace Valuify.Syntax
 {
+    using Light.GuardClauses;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
     using Valuify.Model;
+
+    using static Valuify.Syntax.SubjectExtensions_ToSource_Resources;
 
     /// <summary>
     /// Builds partial class declarations for the subject's generated members.
@@ -11,6 +14,10 @@ namespace Valuify.Syntax
     {
         public static Source ToSource(this Subject subject, string hint, Comparison comparison)
         {
+            _ = subject.MustNotBeNull(message: ToSourceSubjectRequired);
+            _ = hint.MustNotBeNullOrWhiteSpace(message: ToSourceHintRequired);
+            _ = comparison.MustNotBeNull(message: ToSourceComparisonRequired);
+
             // The comparison renderer takes its left operand from the containing type's declaration.
             Class operand = Class.Undefined.Named((Declaration)subject.Type);
             Snippet member = comparison.ToSnippet(Configuration.Options, operand);
@@ -20,16 +27,28 @@ namespace Valuify.Syntax
 
         public static Source ToSource(this Subject subject, string hint, Method method)
         {
+            _ = subject.MustNotBeNull(message: ToSourceSubjectRequired);
+            _ = hint.MustNotBeNullOrWhiteSpace(message: ToSourceHintRequired);
+            _ = method.MustNotBeNull(message: ToSourceMethodRequired);
+
             return new Source(Declare(subject).WithMethods(method).ToSnippet(Configuration.Options), hint);
         }
 
         public static Source ToSource(this Subject subject, string hint, Symbol contract)
         {
+            _ = subject.MustNotBeNull(message: ToSourceSubjectRequired);
+            _ = hint.MustNotBeNullOrWhiteSpace(message: ToSourceHintRequired);
+            _ = contract.MustNotBeNull(message: ToSourceContractRequired);
+
             return new Source(Declare(subject).Implements(contract).ToSnippet(Configuration.Options), hint);
         }
 
         public static Source ToSource(this Subject subject, string hint, Snippet member)
         {
+            _ = subject.MustNotBeNull(message: ToSourceSubjectRequired);
+            _ = hint.MustNotBeNullOrWhiteSpace(message: ToSourceHintRequired);
+            _ = member.MustNotBeNull(message: ToSourceMemberRequired);
+
             return new Source(member.Block(Configuration.Options, $"partial class {subject.Qualification}"), hint);
         }
 

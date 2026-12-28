@@ -2,10 +2,13 @@ namespace Valuify
 {
     using System;
     using System.Text;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Text;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
+
+    using static Valuify.IgnoreAttributeGenerator_Resources;
     using Attribute = System.Attribute;
 
     /// <summary>
@@ -33,6 +36,8 @@ namespace Valuify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterPostInitializationOutput(Generate);
         }
 

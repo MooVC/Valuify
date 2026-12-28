@@ -1,6 +1,9 @@
 namespace Valuify
 {
+    using Light.GuardClauses;
     using MooVC.Syntax;
+
+    using static Valuify.Source_Resources;
 
     /// <summary>
     /// Represents a unit of source code to be added to the output.
@@ -18,8 +21,8 @@ namespace Valuify
         /// </param>
         public Source(Snippet code, string hint)
         {
-            Code = code;
-            Hint = hint;
+            Code = code.MustNotBeNull(message: ConstructorCodeRequired);
+            Hint = hint.MustNotBeNullOrWhiteSpace(message: ConstructorHintRequired);
         }
 
         /// <summary>

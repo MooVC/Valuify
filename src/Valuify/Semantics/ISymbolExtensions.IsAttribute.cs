@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.ISymbolExtensions_IsAttribute_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -21,6 +24,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool IsAttribute(this ISymbol symbol, string name)
         {
+            _ = symbol.MustNotBeNull(message: IsAttributeSymbolRequired);
+            _ = name.MustNotBeNullOrWhiteSpace(message: IsAttributeNameRequired);
+
             string fullyQualifiedName = $"Valuify.{name}Attribute";
             string globalQualifiedName = $"global::{fullyQualifiedName}";
 
@@ -36,8 +42,7 @@ namespace Valuify.Semantics
                 return qualifiedName == fullyQualifiedName || qualifiedName == globalQualifiedName;
             }
 
-            return !(symbol is null)
-                && (IsQualified() || IsGlobal());
+            return IsQualified() || IsGlobal();
         }
     }
 }

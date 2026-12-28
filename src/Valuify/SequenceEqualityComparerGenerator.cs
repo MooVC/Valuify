@@ -1,6 +1,7 @@
 namespace Valuify
 {
     using System.Collections;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using MooVC.Syntax;
     using MooVC.Syntax.CSharp;
@@ -22,6 +23,8 @@ namespace Valuify
         /// <inheritdoc/>
         public void Initialize(IncrementalGeneratorInitializationContext context)
         {
+            _ = context.MustNotBeDefault(message: InitializeContextRequired);
+
             context.RegisterPostInitializationOutput(initialization => initialization.AddSource("Valuify.Internal.SequenceEqualityComparer.g.cs", Content));
         }
 

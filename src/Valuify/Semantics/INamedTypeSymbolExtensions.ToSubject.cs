@@ -1,8 +1,11 @@
 namespace Valuify.Semantics
 {
     using System.Collections.Generic;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Valuify.Model;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_ToSubject_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -29,6 +32,11 @@ namespace Valuify.Semantics
         /// </returns>
         public static Subject ToSubject(this INamedTypeSymbol @class, Compilation compilation, IReadOnlyList<Nesting> nesting, string type)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), ToSubjectClassRequired));
+            _ = compilation.MustNotBeNull(message: ToSubjectCompilationRequired);
+            _ = nesting.MustNotBeNull(message: ToSubjectNestingRequired);
+            _ = type.MustNotBeNullOrWhiteSpace(message: ToSubjectTypeRequired);
+
             string @namespace = @class.ContainingNamespace.IsGlobalNamespace
                ? string.Empty
                : @class.ContainingNamespace.ToDisplayString();

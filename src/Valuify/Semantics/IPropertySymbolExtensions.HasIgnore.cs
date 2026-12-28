@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.IPropertySymbolExtensions_HasIgnore_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="IPropertySymbol"/>.
@@ -18,7 +21,9 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool HasIgnore(this IPropertySymbol property)
         {
-            return property.HasAttribute(attribute => attribute.AttributeClass.IsIgnore());
+            _ = property.MustNotBeNull(message: HasIgnorePropertyRequired);
+
+            return property.HasAttribute(attribute => attribute.AttributeClass?.IsIgnore() == true);
         }
     }
 }

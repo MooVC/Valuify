@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_CanOverrideToString_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -18,6 +21,8 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool CanOverrideToString(this INamedTypeSymbol @class)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), CanOverrideToStringClassRequired));
+
             return @class.CanOverride(nameof(ToString), SpecialType.System_String);
         }
     }

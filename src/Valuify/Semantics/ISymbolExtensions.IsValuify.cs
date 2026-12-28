@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.ISymbolExtensions_IsValuify_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -18,6 +21,8 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool IsValuify(this ISymbol symbol)
         {
+            _ = symbol.MustNotBeNull(message: IsValuifySymbolRequired);
+
             return symbol.IsAttribute(ValuifyAttributeGenerator.Name);
         }
     }

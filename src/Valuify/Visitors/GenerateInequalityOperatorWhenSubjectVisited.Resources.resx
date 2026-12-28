@@ -120,4 +120,10 @@
   <data name="Source" xml:space="preserve">
     <value>return !(left == right);</value>
   </data>
+  <data name="ObserveInstanceRequired" xml:space="preserve">
+    <value>A subject graph is required to generate source.</value>
+  </data>
+  <data name="ObserveRootRequired" xml:space="preserve">
+    <value>The graph must contain a root subject.</value>
+  </data>
 </root>

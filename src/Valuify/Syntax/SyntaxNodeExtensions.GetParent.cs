@@ -1,8 +1,11 @@
 namespace Valuify.Syntax
 {
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
     using Microsoft.CodeAnalysis.Diagnostics;
+
+    using static Valuify.Syntax.SyntaxNodeExtensions_GetParent_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="SyntaxNode"/>.
@@ -53,6 +56,9 @@ namespace Valuify.Syntax
         public static ISymbol GetParent<TParent>(this SyntaxNode syntax, SyntaxNodeAnalysisContext context, out TParent parent)
             where TParent : SyntaxNode
         {
+            _ = syntax.MustNotBeNull(message: GetParentSyntaxRequired);
+            _ = context.MustNotBeDefault(message: GetParentContextRequired);
+
             parent = syntax
                 .Ancestors()
                 .OfType<TParent>()

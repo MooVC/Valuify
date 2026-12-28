@@ -1,6 +1,9 @@
 namespace Valuify.Semantics
 {
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.ISymbolExtensions_IsIgnore_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="ISymbol"/>.
@@ -18,6 +21,8 @@ namespace Valuify.Semantics
         /// </returns>
         public static bool IsIgnore(this ISymbol symbol)
         {
+            _ = symbol.MustNotBeNull(message: IsIgnoreSymbolRequired);
+
             return symbol.IsAttribute(IgnoreAttributeGenerator.Name);
         }
     }

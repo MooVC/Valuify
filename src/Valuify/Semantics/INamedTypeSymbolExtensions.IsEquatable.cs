@@ -2,7 +2,10 @@ namespace Valuify.Semantics
 {
     using System;
     using System.Linq;
+    using Light.GuardClauses;
     using Microsoft.CodeAnalysis;
+
+    using static Valuify.Semantics.INamedTypeSymbolExtensions_IsEquatable_Resources;
 
     /// <summary>
     /// Provides extensions relating to <see cref="INamedTypeSymbol"/>.
@@ -28,6 +31,9 @@ namespace Valuify.Semantics
         /// </remarks>
         public static bool IsEquatable(this INamedTypeSymbol @class, Compilation compilation)
         {
+            _ = @class.MustNotBeNull(() => GuardExceptions.Missing(nameof(@class), IsEquatableClassRequired));
+            _ = compilation.MustNotBeNull(message: IsEquatableCompilationRequired);
+
             INamedTypeSymbol equatable = compilation.GetTypeByMetadataName(EquatableTypeName);
 
             if (equatable is null)

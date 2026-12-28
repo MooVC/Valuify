@@ -104,5 +104,23 @@ namespace Valuify.Visitors {
                 return ResourceManager.GetString("Value", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A subject graph is required to generate source.
+        /// </summary>
+        internal static string ObserveInstanceRequired {
+            get {
+                return ResourceManager.GetString("ObserveInstanceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The graph must contain a root subject.
+        /// </summary>
+        internal static string ObserveRootRequired {
+            get {
+                return ResourceManager.GetString("ObserveRootRequired", resourceCulture);
+            }
+        }
     }
 }
