@@ -37,11 +37,11 @@
       },
       "MooVC.Syntax.CSharp": {
         "type": "Direct",
-        "requested": "[11.1.0, )",
-        "resolved": "11.1.0",
-        "contentHash": "llH4OV7u9UGrXQt+1jGxepOs92kMC4n16W8H3EMc5nQpMzhkt0pdEIGVX76VQx3kk/yh6lifnzIpKAg+X9Fzrg==",
+        "requested": "[11.1.1, )",
+        "resolved": "11.1.1",
+        "contentHash": "BdrH2eJT6z47fdhF3NMEGHlj0e+WYeYp1LA9QDtZ4ciG+8xIg6tn4RRQIh/7wahSc9wZUOitfIwO5RktGlrTVQ==",
         "dependencies": {
-          "MooVC.Syntax": "11.1.0"
+          "MooVC.Syntax": "11.1.1"
         }
       },
       "NETStandard.Library": {
@@ -205,8 +205,8 @@
       },
       "MooVC": {
         "type": "Transitive",
-        "resolved": "11.1.0",
-        "contentHash": "CCMIoU0drIKkllXF1SrVDeh5YqrxUlBtIp+0IPv+k8hYEoKJVOhN0XOa1fwHDFiWYFVJbS4Mbu4JDTZA6x9GIw==",
+        "resolved": "11.1.1",
+        "contentHash": "zpqkPk2jnFQrTKflolu4qiKu1y2WOQX0RCuq8+FkF9XwobDDq7SJSYt/PcEeV9xwq5SkuuqDNogLCbNEA3vCXQ==",
         "dependencies": {
           "Light.GuardClauses": "15.1.0",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
@@ -219,10 +219,10 @@
       },
       "MooVC.Syntax": {
         "type": "Transitive",
-        "resolved": "11.1.0",
-        "contentHash": "h7g1JlemcumxPRrGW0uKRnducgdSLaRNO6Uu1tlcA/Uw3dQMoC9K2PXU0q+LFx77/X7ktk5+eQ0oKrri57kONg==",
+        "resolved": "11.1.1",
+        "contentHash": "IMYwZZjJmV8Wlpoxk17DDZpobxY6gSLC+vwgCcciip74+OrrR71bjLU+Jub5z+0/xY0SocDGDgFAVYTMPl60mQ==",
         "dependencies": {
-          "MooVC": "11.1.0",
+          "MooVC": "11.1.1",
           "System.ComponentModel.Annotations": "5.0.0"
         }
       },
